@@ -1,0 +1,5 @@
+const $ = s => document.querySelector(s);
+let ident = '';
+async function api(p, body) { const r = await fetch(p, { method: 'POST', credentials: 'same-origin', headers: { 'x-td': '1', 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Something went wrong. Try again.'); return j; }
+$('#f1').addEventListener('submit', async e => { e.preventDefault(); ident = e.target.id.value.trim(); $('#e1').textContent = ''; try { const r = await api('/api/forgot', { id: ident }); $('#step1').hidden = true; $('#step2').hidden = false; $('#m2').textContent = r.message; } catch (x) { $('#e1').textContent = x.message; } });
+$('#f2').addEventListener('submit', async e => { e.preventDefault(); $('#e2').textContent = ''; try { await api('/api/reset', { id: ident, code: e.target.code.value.trim(), password: e.target.password.value }); $('#step2').hidden = true; $('#done').hidden = false; } catch (x) { $('#e2').textContent = x.message; } });

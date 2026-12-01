@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Developer</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="page" id="dev">
+  <header class="top"><div><p class="muted">Developer area</p><h1>Schemes of work</h1></div></header>
+
+  <section class="card" id="loginBox">
+    <form class="form" id="loginForm">
+      <label>Developer name<input name="user" autocomplete="username" required></label>
+      <label>Password<input type="password" name="pass" autocomplete="current-password" required></label>
+      <p class="muted" id="loginErr" role="alert"></p>
+      <button class="btn btn-solid">Sign in</button>
+    </form>
+  </section>
+
+  <div id="tools" hidden>
+    <p class="muted" id="stats"></p>
+
+    <section class="card"><h2>Add a scheme of work</h2>
+      <form class="form" id="schemeForm">
+        <label>Title<input name="title" required placeholder="e.g. Physics Grade 11 Term 1"></label>
+        <label>Grade<input name="grade" required></label>
+        <label>Subject<input name="subject" required></label>
+        <label>Term<input name="term" placeholder="Term 1" required></label>
+        <label>Weeks, one per line: week | topic | outcomes | methods | aids | assessment<textarea name="rows" rows="7" required></textarea></label>
+        <button class="btn btn-solid">Publish to all teachers</button>
+      </form>
+    </section>
+
+    <section class="card"><h2>Import from CSV</h2>
+      <p class="muted">Columns: grade, subject, term, week, topic, outcomes, methods, aids, assessment, references. One file can hold many schemes.</p>
+      <label class="form">CSV file<input type="file" id="csvFile" accept=".csv,text/csv"></label>
+    </section>
+
+    <section class="card"><h2>Upload a scheme document (PDF or Word)</h2>
+      <form class="form" id="fileForm">
+        <label>Title<input name="title" required></label>
+        <label>Grade<input name="grade"></label>
+        <label>Subject<input name="subject"></label>
+        <label>Term<input name="term"></label>
+        <label>File (up to 15 MB)<input type="file" name="file" required></label>
+        <button class="btn btn-solid">Upload</button>
+      </form>
+    </section>
+
+    <section class="card"><h2>Subscription prices</h2>
+      <form class="form" id="priceForm">
+        <label>Monthly price per user<input name="monthly" type="number" step="0.01" min="0.01" required></label>
+        <label>Monthly currency<input name="monthlyCur" maxlength="4" value="USD"></label>
+        <label>Yearly price per user<input name="yearly" type="number" step="0.01" min="0.01" required></label>
+        <label>Yearly currency<input name="yearlyCur" maxlength="4" value="ZMW"></label>
+        <label>Today's rate (kwacha per US dollar), only to check the prices on this screen<input id="rate" type="number" step="0.01" min="0"></label>
+        <p class="chip draft" id="priceCheck">Enter today's rate to compare the monthly and yearly prices.</p>
+        <label>How to pay (shown to users: for example the MTN or Airtel number and the reference to use)<textarea name="instructions" rows="3"></textarea></label>
+        <button class="btn btn-solid">Save prices</button>
+      </form></section>
+    <section><h2>Payments waiting to be confirmed</h2><div id="pays" class="stack"></div></section>
+    <section><h2>Schools and who pays</h2><p class="muted">Free pilot, sponsored (the Ministry or a partner pays for the whole school), or each user pays.</p><div id="schools" class="stack"></div></section>
+    <section class="card"><h2>Help someone sign in</h2>
+      <form class="form" id="linkForm"><label>Their email<input type="email" name="email" required></label><button class="btn btn-outline">Make a password reset link</button></form><p id="linkOut" class="muted"></p></section>
+    <section class="card"><h2>Reminders</h2><p class="muted">Reminders go out by email (and urgent ones by SMS) once a day. You can send today's now.</p><button class="btn btn-outline" id="digestBtn" type="button">Send today's reminders now</button></section>
+
+    <section><h2>Published schemes</h2><div id="list" class="stack"></div></section>
+    <section><h2>Published documents</h2><div id="files" class="stack"></div></section>
+  </div>
+  <p class="muted" id="msg" role="status"></p>
+</main>
+<script src="dev.js"></script>
+</body>
+</html>

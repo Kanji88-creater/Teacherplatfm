@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reset password · Teacher Platform</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0E5F4D">
+</head>
+<body class="landing">
+<main class="page">
+  <header class="top"><div><p class="muted">Teacher Platform</p><h1>Reset your password</h1></div><img src="logo.svg" alt="" width="48" height="48"></header>
+  <section class="card" id="step1">
+    <form class="form" id="f1"><p>Enter the email or mobile number on your account. We will send you a 6-digit code.</p>
+      <label>Email or mobile number<input name="id" required autocomplete="username"></label>
+      <p class="err" id="e1" role="alert"></p><button class="btn btn-solid">Send code</button></form>
+  </section>
+  <section class="card" id="step2" hidden>
+    <form class="form" id="f2"><p id="m2"></p>
+      <label>6-digit code<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+      <label>New password (8 or more characters)<input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
+      <p class="err" id="e2" role="alert"></p><button class="btn btn-solid">Change password</button></form>
+  </section>
+  <section class="card" id="done" hidden><h2>Password changed</h2><p>You can now sign in with your new password.</p><a class="btn btn-solid" href="index.html">Sign in</a></section>
+  <p class="muted">No code? Codes are sent by email or SMS if your school has switched those on. Otherwise ask your Head teacher (or your HOD, if you are a teacher) to reset your password for you.</p>
+  <p class="muted"><a href="index.html">Back to sign in</a></p>
+</main>
+<script src="reset.js"></script>
+</body>
+</html>
